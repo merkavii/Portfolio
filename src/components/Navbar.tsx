@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Languages, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { SITE_CONFIG } from "@/data/site";
 
@@ -77,52 +77,50 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-all duration-300 ${
+      className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
         scrolled
-          ? "border-b border-[#A0BDDD]/[0.12] bg-[#080813]/82 backdrop-blur-xl"
-          : "border-b border-transparent bg-[#080813]/45 backdrop-blur-md"
+          ? "border-b border-[#A0BDDD]/14 bg-[#080813]/90 backdrop-blur-md"
+          : "border-b border-[#A0BDDD]/8 bg-[#080813]/70 backdrop-blur-sm"
       }`}
     >
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
       >
         {/* Brand Logo */}
         <a
           href="#home"
           dir="ltr"
-          className="group inline-flex items-center gap-0.5 rounded-md px-1 text-xl font-bold tracking-tight text-[#F2F5FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0BDDD]"
+          className="inline-flex items-baseline text-lg font-semibold tracking-[-0.03em] text-[#EEF2F7] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A0BDDD]"
         >
           <span>{SITE_CONFIG.brand.slice(0, 2)}</span>
-          <span className="text-[#A0BDDD] transition-transform duration-300 group-hover:scale-125">
-            .
-          </span>
+          <span className="text-[#A0BDDD]">.</span>
         </a>
 
         {/* Desktop Links */}
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-7 md:flex">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0BDDD] ${
+                  className={`relative py-4 text-[13px] font-medium tracking-[0.01em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A0BDDD] ${
                     isActive
-                      ? "text-[#F2F5FA]"
-                      : "text-[#8F9BB0] hover:text-[#F2F5FA]"
+                      ? "text-[#EEF2F7]"
+                      : "text-[#8C98AD] hover:text-[#EEF2F7]"
                   }`}
                 >
                   {item.label}
                   {isActive && (
                     <motion.span
-                      layoutId="nav-active-dot"
+                      layoutId="nav-active-line"
                       transition={{
                         type: "spring",
-                        stiffness: 380,
-                        damping: 32,
+                        stiffness: 420,
+                        damping: 34,
                       }}
-                      className="absolute inset-x-3.5 -bottom-0.5 h-[1.5px] rounded-full bg-[#A0BDDD]"
+                      className="absolute inset-x-0 bottom-0 h-[1.5px] bg-[#A0BDDD]"
                     />
                   )}
                 </a>
@@ -131,28 +129,19 @@ export function Navbar() {
           })}
         </ul>
 
-        {/* Right Controls: Language Switcher + Mobile Toggle */}
-        <div className="flex items-center gap-2.5">
+        {/* Right Controls: Crisp EN / FA text switcher + Mobile Toggle */}
+        <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={toggleLanguage}
             aria-label={t.nav.toggleLabel}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#A0BDDD]/20 bg-[#0C0E1D]/85 px-3 py-1.5 text-xs font-medium text-[#F2F5FA] transition-all duration-200 hover:border-[#A0BDDD]/50 hover:bg-[#111528] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0BDDD]"
+            className="inline-flex items-center gap-1.5 border border-[#A0BDDD]/20 px-2.5 py-1 font-mono text-[11px] tracking-wider text-[#8C98AD] transition-colors duration-150 hover:border-[#A0BDDD]/50 hover:text-[#EEF2F7] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A0BDDD]"
           >
-            <Languages className="h-3.5 w-3.5 text-[#A0BDDD]" aria-hidden="true" />
-            <span
-              className={
-                lang === "en" ? "font-semibold text-[#A0BDDD]" : "text-[#8F9BB0]"
-              }
-            >
+            <span className={lang === "en" ? "font-semibold text-[#A0BDDD]" : ""}>
               EN
             </span>
-            <span className="text-[#A0BDDD]/25">/</span>
-            <span
-              className={
-                lang === "fa" ? "font-semibold text-[#A0BDDD]" : "text-[#8F9BB0]"
-              }
-            >
+            <span className="text-[#A0BDDD]/30">/</span>
+            <span className={lang === "fa" ? "font-semibold text-[#A0BDDD]" : ""}>
               FA
             </span>
           </button>
@@ -162,7 +151,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#A0BDDD]/15 bg-[#0C0E1D]/85 text-[#F2F5FA] transition-colors hover:border-[#A0BDDD]/40 md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0BDDD]"
+            className="inline-flex h-8 w-8 items-center justify-center border border-[#A0BDDD]/20 text-[#EEF2F7] transition-colors hover:border-[#A0BDDD]/50 md:hidden focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A0BDDD]"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -180,10 +169,10 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-[#A0BDDD]/12 bg-[#080813]/95 backdrop-blur-xl md:hidden"
+            transition={{ duration: 0.18 }}
+            className="overflow-hidden border-t border-[#A0BDDD]/12 bg-[#080813]/98 md:hidden"
           >
-            <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4">
+            <ul className="mx-auto flex max-w-6xl flex-col divide-y divide-[#A0BDDD]/8 px-4 py-2">
               {navItems.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
@@ -194,15 +183,15 @@ export function Navbar() {
                         e.preventDefault();
                         handleNavClick(item.id);
                       }}
-                      className={`flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                      className={`flex items-center justify-between py-3 text-sm font-medium transition-colors ${
                         isActive
-                          ? "border border-[#A0BDDD]/25 bg-[#0C0E1D] text-[#A0BDDD]"
-                          : "text-[#8F9BB0] hover:bg-[#0C0E1D] hover:text-[#F2F5FA]"
+                          ? "text-[#A0BDDD]"
+                          : "text-[#8C98AD] hover:text-[#EEF2F7]"
                       }`}
                     >
                       <span>{item.label}</span>
                       {isActive && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#A0BDDD]" />
+                        <span className="h-1.5 w-1.5 bg-[#A0BDDD]" />
                       )}
                     </a>
                   </li>

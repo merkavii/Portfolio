@@ -28,7 +28,7 @@ const vazirmatn = Vazirmatn({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#090B10",
+  themeColor: "#080813",
   width: "device-width",
   initialScale: 1,
 };
@@ -77,7 +77,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${vazirmatn.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#090B10] text-[#F5F5F5] flex flex-col">
+      <body className="min-h-full bg-[#080813] text-[#F2F5FA] flex flex-col">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

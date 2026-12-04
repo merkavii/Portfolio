@@ -19,7 +19,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="border-t border-white/[0.07] bg-[#090B10] py-12">
+    <footer className="border-t border-[#A0BDDD]/10 bg-[#080813] py-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           {/* Brand & Tagline */}
@@ -28,16 +28,16 @@ export function Footer() {
               <a
                 href="#home"
                 dir="ltr"
-                className="text-xl font-bold tracking-tight text-[#F5F5F5]"
+                className="text-xl font-bold tracking-tight text-[#F2F5FA]"
               >
-                MH<span className="text-[#B6F56A]">.</span>
+                MH<span className="text-[#A0BDDD]">.</span>
               </a>
-              <span className="text-white/20">|</span>
-              <span className="text-sm font-medium text-[#F5F5F5]">
+              <span className="text-[#A0BDDD]/25">|</span>
+              <span className="text-sm font-medium text-[#F2F5FA]">
                 {SITE_CONFIG.name[lang]}
               </span>
             </div>
-            <p className="text-xs text-[#9298A5]">{t.footer.tagline}</p>
+            <p className="text-xs text-[#8F9BB0]">{t.footer.tagline}</p>
           </div>
 
           {/* Navigation Links */}
@@ -47,7 +47,7 @@ export function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-xs font-medium text-[#9298A5] transition-colors hover:text-[#F5F5F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B6F56A] rounded"
+                    className="rounded text-xs font-medium text-[#8F9BB0] transition-colors hover:text-[#F2F5FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0BDDD]"
                   >
                     {link.label}
                   </a>
@@ -63,21 +63,21 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] bg-[#121620] text-[#9298A5] transition-colors hover:border-[#B6F56A]/45 hover:text-[#F5F5F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B6F56A]"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#A0BDDD]/15 bg-[#0C0E1D] text-[#8F9BB0] transition-colors hover:border-[#A0BDDD]/45 hover:text-[#F2F5FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0BDDD]"
             >
               <TechLogo iconKey="github" className="h-4 w-4" />
             </a>
             <a
               href={`mailto:${SITE_CONFIG.email}`}
               aria-label="Email"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] bg-[#121620] text-[#9298A5] transition-colors hover:border-[#B6F56A]/45 hover:text-[#B6F56A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B6F56A]"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#A0BDDD]/15 bg-[#0C0E1D] text-[#8F9BB0] transition-colors hover:border-[#A0BDDD]/45 hover:text-[#A0BDDD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0BDDD]"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
         </div>
 
-        <div className="mt-8 border-t border-white/[0.06] pt-6 text-xs text-[#9298A5]/80">
+        <div className="mt-8 border-t border-[#A0BDDD]/10 pt-6 text-xs text-[#8F9BB0]/80">
           {t.footer.copyright}
         </div>
       </div>

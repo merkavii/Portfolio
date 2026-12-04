@@ -77,10 +77,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-colors duration-300 ${
+      className={`sticky top-0 z-40 w-full transition-all duration-300 ${
         scrolled
-          ? "border-b border-white/[0.08] bg-[#090B10]/85 backdrop-blur-xl"
-          : "border-b border-transparent bg-[#090B10]/50 backdrop-blur-md"
+          ? "border-b border-[#A0BDDD]/[0.12] bg-[#080813]/82 backdrop-blur-xl"
+          : "border-b border-transparent bg-[#080813]/45 backdrop-blur-md"
       }`}
     >
       <nav
@@ -91,26 +91,26 @@ export function Navbar() {
         <a
           href="#home"
           dir="ltr"
-          className="group inline-flex items-center gap-1.5 text-xl font-bold tracking-tight text-[#F5F5F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B6F56A] rounded-md px-1"
+          className="group inline-flex items-center gap-0.5 rounded-md px-1 text-xl font-bold tracking-tight text-[#F2F5FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0BDDD]"
         >
           <span>{SITE_CONFIG.brand.slice(0, 2)}</span>
-          <span className="text-[#B6F56A] transition-transform duration-300 group-hover:scale-125">
+          <span className="text-[#A0BDDD] transition-transform duration-300 group-hover:scale-125">
             .
           </span>
         </a>
 
         {/* Desktop Links */}
-        <ul className="hidden md:flex items-center gap-1">
+        <ul className="hidden items-center gap-1 md:flex">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B6F56A] ${
+                  className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0BDDD] ${
                     isActive
-                      ? "text-[#F5F5F5]"
-                      : "text-[#9298A5] hover:text-[#F5F5F5]"
+                      ? "text-[#F2F5FA]"
+                      : "text-[#8F9BB0] hover:text-[#F2F5FA]"
                   }`}
                 >
                   {item.label}
@@ -122,7 +122,7 @@ export function Navbar() {
                         stiffness: 380,
                         damping: 32,
                       }}
-                      className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-[#B6F56A]"
+                      className="absolute inset-x-3.5 -bottom-0.5 h-[1.5px] rounded-full bg-[#A0BDDD]"
                     />
                   )}
                 </a>
@@ -137,20 +137,20 @@ export function Navbar() {
             type="button"
             onClick={toggleLanguage}
             aria-label={t.nav.toggleLabel}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-[#121620] px-3 py-1.5 text-xs font-medium text-[#F5F5F5] transition-all duration-200 hover:border-[#B6F56A]/50 hover:bg-[#171C29] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B6F56A]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#A0BDDD]/20 bg-[#0C0E1D]/85 px-3 py-1.5 text-xs font-medium text-[#F2F5FA] transition-all duration-200 hover:border-[#A0BDDD]/50 hover:bg-[#111528] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0BDDD]"
           >
-            <Languages className="h-3.5 w-3.5 text-[#B6F56A]" aria-hidden="true" />
+            <Languages className="h-3.5 w-3.5 text-[#A0BDDD]" aria-hidden="true" />
             <span
               className={
-                lang === "en" ? "text-[#B6F56A] font-semibold" : "text-[#9298A5]"
+                lang === "en" ? "font-semibold text-[#A0BDDD]" : "text-[#8F9BB0]"
               }
             >
               EN
             </span>
-            <span className="text-white/20">/</span>
+            <span className="text-[#A0BDDD]/25">/</span>
             <span
               className={
-                lang === "fa" ? "text-[#B6F56A] font-semibold" : "text-[#9298A5]"
+                lang === "fa" ? "font-semibold text-[#A0BDDD]" : "text-[#8F9BB0]"
               }
             >
               FA
@@ -162,7 +162,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-[#121620] text-[#F5F5F5] transition-colors hover:border-white/20 md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B6F56A]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#A0BDDD]/15 bg-[#0C0E1D]/85 text-[#F2F5FA] transition-colors hover:border-[#A0BDDD]/40 md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0BDDD]"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -181,7 +181,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-white/[0.08] bg-[#090B10]/95 backdrop-blur-xl md:hidden"
+            className="overflow-hidden border-t border-[#A0BDDD]/12 bg-[#080813]/95 backdrop-blur-xl md:hidden"
           >
             <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4">
               {navItems.map((item) => {
@@ -196,13 +196,13 @@ export function Navbar() {
                       }}
                       className={`flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${
                         isActive
-                          ? "bg-[#121620] text-[#B6F56A] border border-[#B6F56A]/25"
-                          : "text-[#9298A5] hover:bg-[#121620] hover:text-[#F5F5F5]"
+                          ? "border border-[#A0BDDD]/25 bg-[#0C0E1D] text-[#A0BDDD]"
+                          : "text-[#8F9BB0] hover:bg-[#0C0E1D] hover:text-[#F2F5FA]"
                       }`}
                     >
                       <span>{item.label}</span>
                       {isActive && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#B6F56A]" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#A0BDDD]" />
                       )}
                     </a>
                   </li>

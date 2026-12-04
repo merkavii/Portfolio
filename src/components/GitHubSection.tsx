@@ -18,10 +18,10 @@ import { TechLogo } from "@/components/icons/TechLogos";
 import { useSafeReducedMotion } from "@/hooks/useSafeReducedMotion";
 
 const LANGUAGE_COLORS: Record<string, string> = {
-  Python: "#B6F56A",
-  "Jupyter Notebook": "#F37626",
-  TypeScript: "#3178C6",
-  JavaScript: "#F7DF1E",
+  Python: "#A0BDDD",
+  "Jupyter Notebook": "#5D7B9E",
+  TypeScript: "#C7DCF2",
+  JavaScript: "#839BB8",
 };
 
 function formatDate(iso: string, lang: "en" | "fa") {
@@ -96,7 +96,7 @@ export function GitHubSection() {
   return (
     <section
       id="github"
-      className="scroll-mt-20 border-t border-white/[0.06] py-20 sm:py-24"
+      className="scroll-mt-20 border-t border-[#A0BDDD]/10 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -107,24 +107,22 @@ export function GitHubSection() {
           className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between"
         >
           <div className="max-w-2xl space-y-3">
-            <p className="font-mono text-xs font-medium tracking-widest text-[#B6F56A]">
+            <p className="font-mono text-xs font-medium tracking-widest text-[#A0BDDD]">
               {t.github.eyebrow}
             </p>
-            <h2 className="text-3xl font-bold tracking-tight text-[#F5F5F5] sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-[#F2F5FA] sm:text-4xl">
               {t.github.title}
             </h2>
-            <p className="text-base leading-relaxed text-[#9298A5]">
+            <p className="text-base leading-relaxed text-[#8F9BB0]">
               {t.github.subtitle}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.09] bg-[#121620] px-3 py-1.5 text-xs text-[#9298A5]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#A0BDDD]/18 bg-[#0C0E1D] px-3 py-1.5 text-xs text-[#8F9BB0]">
               <span
                 className={`h-2 w-2 rounded-full ${
-                  data.source === "live"
-                    ? "bg-[#B6F56A]"
-                    : "bg-[#9298A5]"
+                  data.source === "live" ? "bg-[#A0BDDD]" : "bg-[#8F9BB0]"
                 }`}
               />
               {isSyncing
@@ -138,39 +136,39 @@ export function GitHubSection() {
               href={SITE_CONFIG.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-[#121620] px-4 py-2 text-xs font-semibold text-[#F5F5F5] transition-all duration-200 hover:border-[#B6F56A]/45 hover:bg-[#171C29] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B6F56A]"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#A0BDDD]/22 bg-[#0C0E1D] px-4 py-2 text-xs font-semibold text-[#F2F5FA] transition-all duration-200 hover:border-[#A0BDDD]/50 hover:bg-[#111528] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0BDDD]"
             >
               <TechLogo iconKey="github" className="h-4 w-4" />
               <span>{t.github.profileCta}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#9298A5]" aria-hidden="true" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#8F9BB0]" aria-hidden="true" />
             </a>
           </div>
         </motion.div>
 
-        {/* Stats Grid */}
-        <div className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {/* Unified Telemetry Strip */}
+        <div className="mb-8 grid grid-cols-2 divide-x divide-y divide-[#A0BDDD]/10 overflow-hidden rounded-2xl border border-[#A0BDDD]/14 bg-[#0C0E1D]/65 lg:grid-cols-4 lg:divide-y-0">
           {statCards.map((stat) => {
             const Icon = stat.icon;
             return (
               <div
                 key={stat.label}
                 title={stat.hint}
-                className="rounded-2xl border border-white/[0.08] bg-[#121620] p-5 transition-colors hover:border-[#B6F56A]/30"
+                className="p-5 transition-colors hover:bg-[#A0BDDD]/[0.03]"
               >
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="text-xs font-medium text-[#9298A5]">
+                <div className="mb-2.5 flex items-center justify-between gap-2">
+                  <span className="text-xs font-medium text-[#8F9BB0]">
                     {stat.label}
                   </span>
                   <Icon
-                    className="h-4 w-4 text-[#B6F56A]"
+                    className="h-4 w-4 shrink-0 text-[#A0BDDD]"
                     aria-hidden="true"
                   />
                 </div>
-                <div className="font-mono text-2xl font-bold text-[#F5F5F5] sm:text-3xl">
+                <div className="font-mono text-2xl font-bold text-[#F2F5FA] sm:text-3xl">
                   {stat.value}
                 </div>
                 {stat.hint && (
-                  <p className="mt-1.5 text-[11px] leading-snug text-[#9298A5]/80">
+                  <p className="mt-1.5 text-[11px] leading-snug text-[#8F9BB0]/80">
                     {stat.hint}
                   </p>
                 )}
@@ -182,20 +180,20 @@ export function GitHubSection() {
         {/* Languages & Latest Repositories */}
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Most Used Languages */}
-          <div className="lg:col-span-4 rounded-2xl border border-white/[0.08] bg-[#121620] p-6 flex flex-col justify-between">
+          <div className="flex flex-col justify-between rounded-2xl border border-[#A0BDDD]/14 bg-[#0C0E1D]/65 p-6 lg:col-span-4">
             <div>
-              <h3 className="mb-5 text-base font-semibold text-[#F5F5F5]">
+              <h3 className="mb-5 text-base font-semibold text-[#F2F5FA]">
                 {t.github.languagesTitle}
               </h3>
 
               {/* Combined progress bar */}
-              <div className="mb-6 flex h-2.5 w-full overflow-hidden rounded-full bg-[#090B10]">
+              <div className="mb-6 flex h-2 w-full overflow-hidden rounded-full bg-[#080813]">
                 {data.languages.map((item) => (
                   <div
                     key={item.name}
                     style={{
                       width: `${item.percentage}%`,
-                      backgroundColor: LANGUAGE_COLORS[item.name] ?? "#9298A5",
+                      backgroundColor: LANGUAGE_COLORS[item.name] ?? "#8F9BB0",
                     }}
                     title={`${item.name}: ${item.percentage}%`}
                   />
@@ -204,7 +202,7 @@ export function GitHubSection() {
 
               <ul className="space-y-3.5">
                 {data.languages.map((item) => {
-                  const color = LANGUAGE_COLORS[item.name] ?? "#9298A5";
+                  const color = LANGUAGE_COLORS[item.name] ?? "#8F9BB0";
                   return (
                     <li
                       key={item.name}
@@ -215,11 +213,11 @@ export function GitHubSection() {
                           className="h-2.5 w-2.5 rounded-full"
                           style={{ backgroundColor: color }}
                         />
-                        <span dir="ltr" className="font-medium text-[#F5F5F5]">
+                        <span dir="ltr" className="font-medium text-[#F2F5FA]">
                           {item.name}
                         </span>
                       </div>
-                      <span className="font-mono text-[#9298A5]">
+                      <span className="font-mono text-[#8F9BB0]">
                         {item.percentage}% ({item.count})
                       </span>
                     </li>
@@ -228,16 +226,16 @@ export function GitHubSection() {
               </ul>
             </div>
 
-            <div className="mt-6 border-t border-white/[0.07] pt-4 text-xs text-[#9298A5]">
-              <span dir="ltr" className="font-mono text-[#F5F5F5]/80">
+            <div className="mt-6 border-t border-[#A0BDDD]/10 pt-4 text-xs text-[#8F9BB0]">
+              <span dir="ltr" className="font-mono text-[#A0BDDD]">
                 @{data.profile.login}
               </span>
             </div>
           </div>
 
           {/* Latest Repositories */}
-          <div className="lg:col-span-8 rounded-2xl border border-white/[0.08] bg-[#121620] p-6">
-            <h3 className="mb-5 text-base font-semibold text-[#F5F5F5]">
+          <div className="rounded-2xl border border-[#A0BDDD]/14 bg-[#0C0E1D]/65 p-6 lg:col-span-8">
+            <h3 className="mb-5 text-base font-semibold text-[#F2F5FA]">
               {t.github.latestReposTitle}
             </h3>
 
@@ -248,24 +246,24 @@ export function GitHubSection() {
                   href={repo.htmlUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col justify-between rounded-xl border border-white/[0.07] bg-[#090B10]/80 p-4 transition-all duration-200 hover:border-[#B6F56A]/40 hover:bg-[#0E121B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B6F56A]"
+                  className="group flex flex-col justify-between rounded-xl border border-[#A0BDDD]/10 bg-[#080813]/85 p-4 transition-all duration-200 hover:border-[#A0BDDD]/40 hover:bg-[#0B0F22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0BDDD]"
                 >
                   <div>
                     <div className="mb-2 flex items-center justify-between gap-2">
                       <span
                         dir="ltr"
-                        className="truncate font-mono text-sm font-semibold text-[#F5F5F5] group-hover:text-[#B6F56A]"
+                        className="truncate font-mono text-sm font-semibold text-[#F2F5FA] group-hover:text-[#A0BDDD]"
                       >
                         {repo.name}
                       </span>
                       <ArrowUpRight
-                        className="h-3.5 w-3.5 shrink-0 text-[#9298A5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#B6F56A]"
+                        className="h-3.5 w-3.5 shrink-0 text-[#8F9BB0] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#A0BDDD]"
                         aria-hidden="true"
                       />
                     </div>
                     <p
                       dir={repo.description ? "ltr" : undefined}
-                      className={`line-clamp-2 text-xs leading-relaxed text-[#9298A5] ${
+                      className={`line-clamp-2 text-xs leading-relaxed text-[#8F9BB0] ${
                         repo.description && lang === "fa" ? "text-left" : ""
                       }`}
                     >
@@ -273,7 +271,7 @@ export function GitHubSection() {
                     </p>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between gap-2 text-[11px] text-[#9298A5]">
+                  <div className="mt-4 flex items-center justify-between gap-2 text-[11px] text-[#8F9BB0]">
                     <div className="flex items-center gap-3">
                       {repo.language && (
                         <span
@@ -284,7 +282,7 @@ export function GitHubSection() {
                             className="h-2 w-2 rounded-full"
                             style={{
                               backgroundColor:
-                                LANGUAGE_COLORS[repo.language] ?? "#9298A5",
+                                LANGUAGE_COLORS[repo.language] ?? "#8F9BB0",
                             }}
                           />
                           {repo.language}
@@ -305,8 +303,7 @@ export function GitHubSection() {
                     </div>
 
                     <span>
-                      {t.github.updatedLabel}{" "}
-                      {formatDate(repo.updatedAt, lang)}
+                      {t.github.updatedLabel} {formatDate(repo.updatedAt, lang)}
                     </span>
                   </div>
                 </a>

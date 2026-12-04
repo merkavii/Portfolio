@@ -17,10 +17,16 @@ export function ProjectsSection() {
     null
   );
 
+  // Subtle 7/5 alternating asymmetrical bento rhythm
+  const getGridSpan = (index: number) => {
+    if (index === 0 || index === 3) return "lg:col-span-7";
+    return "lg:col-span-5";
+  };
+
   return (
     <section
       id="projects"
-      className="scroll-mt-20 border-t border-white/[0.06] py-20 sm:py-24"
+      className="scroll-mt-20 border-t border-[#A0BDDD]/10 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -28,37 +34,47 @@ export function ProjectsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.4 }}
-          className="mb-12 max-w-2xl space-y-3"
+          className="mb-14 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between"
         >
-          <p className="font-mono text-xs font-medium tracking-widest text-[#B6F56A]">
-            {t.projects.eyebrow}
-          </p>
-          <h2 className="text-3xl font-bold tracking-tight text-[#F5F5F5] sm:text-4xl">
-            {t.projects.title}
-          </h2>
-          <p className="text-base leading-relaxed text-[#9298A5]">
+          <div className="max-w-xl space-y-3">
+            <p className="font-mono text-xs font-medium tracking-widest text-[#A0BDDD]">
+              {t.projects.eyebrow}
+            </p>
+            <h2 className="text-3xl font-bold tracking-tight text-[#F2F5FA] sm:text-4xl">
+              {t.projects.title}
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-[#8F9BB0] sm:text-base">
             {t.projects.subtitle}
           </p>
         </motion.div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-5 lg:grid-cols-12">
           {FEATURED_PROJECTS.map((project, idx) => {
             const isInProgress = project.status === "in-progress";
             return (
               <motion.article
                 key={project.id}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121620] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#B6F56A]/40 hover:shadow-[0_14px_34px_-16px_rgba(182,245,106,0.22)]"
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#A0BDDD]/14 bg-[#0C0E1D]/75 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#A0BDDD]/40 hover:shadow-[0_18px_40px_-24px_rgba(160,189,221,0.3)] ${getGridSpan(
+                  idx
+                )}`}
               >
+                {/* Subtle cold specular accent along top hairline */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#A0BDDD]/35 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                />
+
                 <div>
                   {/* Card Header: Index & Status */}
-                  <div className="mb-4 flex items-center justify-between gap-3">
-                    <span className="font-mono text-xs text-[#9298A5]">
+                  <div className="mb-5 flex items-center justify-between gap-3">
+                    <span className="font-mono text-xs text-[#8F9BB0]">
                       0{idx + 1} /{" "}
-                      <span dir="ltr" className="text-[#F5F5F5]/80">
+                      <span dir="ltr" className="text-[#F2F5FA]/80">
                         {project.repoName}
                       </span>
                     </span>
@@ -66,15 +82,15 @@ export function ProjectsSection() {
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ${
                         isInProgress
-                          ? "border border-amber-400/30 bg-amber-400/10 text-amber-300"
-                          : "border border-[#B6F56A]/25 bg-[#B6F56A]/10 text-[#B6F56A]"
+                          ? "border border-[#C7DCF2]/35 bg-[#A0BDDD]/15 text-[#C7DCF2]"
+                          : "border border-[#A0BDDD]/25 bg-[#A0BDDD]/10 text-[#A0BDDD]"
                       }`}
                     >
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${
                           isInProgress
-                            ? "bg-amber-400 animate-pulse"
-                            : "bg-[#B6F56A]"
+                            ? "animate-pulse bg-[#C7DCF2]"
+                            : "bg-[#A0BDDD]"
                         }`}
                       />
                       {isInProgress
@@ -84,11 +100,11 @@ export function ProjectsSection() {
                   </div>
 
                   {/* Title & Description */}
-                  <h3 className="text-xl font-bold tracking-tight text-[#F5F5F5] transition-colors group-hover:text-[#B6F56A]">
+                  <h3 className="text-xl font-bold tracking-tight text-[#F2F5FA] transition-colors group-hover:text-[#A0BDDD]">
                     {project.title[lang]}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[#9298A5]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#8F9BB0]">
                     {project.shortDescription[lang]}
                   </p>
 
@@ -97,7 +113,7 @@ export function ProjectsSection() {
                     {project.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-lg border border-white/[0.08] bg-[#090B10]/85 px-2.5 py-1 font-mono text-xs text-[#F5F5F5]/90"
+                        className="rounded-lg border border-[#A0BDDD]/14 bg-[#080813]/80 px-2.5 py-1 font-mono text-xs text-[#F2F5FA]/90"
                       >
                         {tech}
                       </span>
@@ -106,13 +122,13 @@ export function ProjectsSection() {
                 </div>
 
                 {/* Card Footer Actions */}
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] pt-4">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#A0BDDD]/10 pt-4">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/[0.1] bg-[#090B10] px-3.5 py-2 text-xs font-medium text-[#F5F5F5] transition-all duration-200 hover:border-[#B6F56A]/45 hover:text-[#B6F56A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B6F56A]"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#A0BDDD]/20 bg-[#080813]/90 px-3.5 py-2 text-xs font-medium text-[#F2F5FA] transition-all duration-200 hover:border-[#A0BDDD]/50 hover:text-[#A0BDDD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0BDDD]"
                   >
-                    <Layers className="h-3.5 w-3.5 text-[#B6F56A]" aria-hidden="true" />
+                    <Layers className="h-3.5 w-3.5 text-[#A0BDDD]" aria-hidden="true" />
                     <span>{t.projects.viewDetails}</span>
                   </button>
 
@@ -120,7 +136,7 @@ export function ProjectsSection() {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9298A5] transition-colors hover:text-[#F5F5F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B6F56A] rounded-md px-1.5 py-1"
+                    className="inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 text-xs font-medium text-[#8F9BB0] transition-colors hover:text-[#F2F5FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0BDDD]"
                   >
                     <TechLogo iconKey="github" className="h-3.5 w-3.5" />
                     <span>{t.projects.viewRepo}</span>

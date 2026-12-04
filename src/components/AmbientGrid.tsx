@@ -6,26 +6,32 @@ export function AmbientGrid() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#080813]"
     >
-      {/* Subtle architectural dot matrix */}
-      <div className="absolute inset-0 bg-architectural-grid opacity-60" />
-
-      {/* Restrained top radial aura */}
+      {/* Cold deep obsidian upper diffusion */}
       <div
-        className="absolute -top-48 left-1/2 h-[480px] w-[820px] -translate-x-1/2 rounded-full opacity-20 blur-[130px]"
+        className="absolute -top-56 right-[-10%] h-[560px] w-[760px] rounded-full opacity-20 blur-[150px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(182,245,106,0.28) 0%, rgba(18,22,32,0) 70%)",
+            "radial-gradient(circle, rgba(160,189,221,0.34) 0%, rgba(8,8,19,0) 72%)",
         }}
       />
 
-      {/* Subtle bottom vignette */}
+      {/* Secondary cold slate ambient balance */}
+      <div
+        className="absolute top-[42%] -left-48 h-[480px] w-[600px] rounded-full opacity-10 blur-[150px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(110,140,174,0.35) 0%, rgba(8,8,19,0) 70%)",
+        }}
+      />
+
+      {/* Deep vignette */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(9,11,16,0.15) 0%, rgba(9,11,16,0.65) 55%, rgba(9,11,16,0.96) 100%)",
+            "linear-gradient(180deg, rgba(8,8,19,0.08) 0%, rgba(8,8,19,0.45) 55%, rgba(8,8,19,0.92) 100%)",
         }}
       />
     </div>

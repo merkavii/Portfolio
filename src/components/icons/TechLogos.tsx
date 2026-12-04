@@ -61,7 +61,7 @@ export function TechLogo({ iconKey, className = "w-5 h-5" }: TechIconProps) {
           <rect width="20" height="20" x="2" y="2" rx="3" fill="#F7DF1E" />
           <path
             d="M11.4 17.7c0 1.6-.9 2.3-2.3 2.3-1 0-1.7-.5-2.1-1.2l1.2-.7c.2.4.5.7.9.7.5 0 .8-.2.8-1V11.8h1.5v5.9Zm4.5 2.3c-1.3 0-2.2-.6-2.6-1.5l1.2-.7c.3.5.7.9 1.4.9.6 0 1-.3 1-.7 0-.5-.4-.7-1.1-1l-.4-.2c-1.1-.5-1.8-1.1-1.8-2.3 0-1.2.9-2 2.2-2 1 0 1.7.3 2.2 1.2l-1.2.8c-.2-.4-.5-.6-1-.6-.4 0-.7.3-.7.6 0 .4.3.6 1 .9l.4.2c1.3.6 2 1.1 2 2.4 0 1.4-1.1 2-2.5 2Z"
-            fill="#090B10"
+            fill="#080813"
           />
         </svg>
       );
@@ -162,10 +162,10 @@ export function TechLogo({ iconKey, className = "w-5 h-5" }: TechIconProps) {
           className={className}
         >
           <circle cx="12" cy="12" r="8.5" stroke="#5389B7" strokeWidth="1.6" />
-          <path d="M12 12 18 7.5" stroke="#B6F56A" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M12 12 18 7.5" stroke="#A0BDDD" strokeWidth="1.8" strokeLinecap="round" />
           <path d="M12 12 7 15.5" stroke="#F59E0B" strokeWidth="1.8" strokeLinecap="round" />
           <path d="M12 12v7" stroke="#38BDF8" strokeWidth="1.8" strokeLinecap="round" />
-          <circle cx="12" cy="12" r="1.6" fill="#F5F5F5" />
+          <circle cx="12" cy="12" r="1.6" fill="#F2F5FA" />
         </svg>
       );
 
@@ -206,21 +206,21 @@ export function TechLogo({ iconKey, className = "w-5 h-5" }: TechIconProps) {
             width="10"
             height="10"
             rx="2.5"
-            stroke="#B6F56A"
+            stroke="#A0BDDD"
             strokeWidth="1.7"
           />
           <circle
             cx="15"
             cy="14"
             r="5.5"
-            stroke="#38BDF8"
+            stroke="#6E8CAE"
             strokeWidth="1.7"
-            fill="#090B10"
+            fill="#080813"
             fillOpacity="0.6"
           />
           <path
             d="M13.2 14h3.6M15 12.2v3.6"
-            stroke="#F5F5F5"
+            stroke="#F2F5FA"
             strokeWidth="1.5"
             strokeLinecap="round"
           />
@@ -235,14 +235,14 @@ export function TechLogo({ iconKey, className = "w-5 h-5" }: TechIconProps) {
           aria-hidden="true"
           className={className}
         >
-          <circle cx="6" cy="7" r="2" fill="#38BDF8" />
-          <circle cx="18" cy="6" r="2" fill="#B6F56A" />
-          <circle cx="12" cy="12" r="2.4" fill="#F5F5F5" />
-          <circle cx="7" cy="18" r="2" fill="#38BDF8" />
-          <circle cx="18" cy="17" r="2" fill="#B6F56A" />
+          <circle cx="6" cy="7" r="2" fill="#6E8CAE" />
+          <circle cx="18" cy="6" r="2" fill="#A0BDDD" />
+          <circle cx="12" cy="12" r="2.4" fill="#F2F5FA" />
+          <circle cx="7" cy="18" r="2" fill="#6E8CAE" />
+          <circle cx="18" cy="17" r="2" fill="#A0BDDD" />
           <path
             d="M7.7 8.3 10.3 10.6M16.3 7.3 13.7 10.4M8.6 16.5 10.5 13.8M16.4 15.8 13.8 13.5"
-            stroke="#9298A5"
+            stroke="#8F9BB0"
             strokeWidth="1.4"
           />
         </svg>
@@ -274,12 +274,12 @@ export function TechLogo({ iconKey, className = "w-5 h-5" }: TechIconProps) {
         >
           <path
             d="M9.5 4h5M10.5 4v5.2l-4.2 7.3A2 2 0 0 0 8 19.5h8a2 2 0 0 0 1.7-3l-4.2-7.3V4"
-            stroke="#F5F5F5"
+            stroke="#F2F5FA"
             strokeWidth="1.7"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <path d="M7.5 15h9" stroke="#B6F56A" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M7.5 15h9" stroke="#A0BDDD" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
       );
 

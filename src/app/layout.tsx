@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Manrope, Vazirmatn } from "next/font/google";
+import { Geist_Mono, Inter, Vazirmatn } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -19,12 +19,12 @@ const geistMono = Geist_Mono({
 const vazirmatn = Vazirmatn({
   variable: "--font-vazirmatn",
   subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#080813",
+  themeColor: "#16181c",
   width: "device-width",
   initialScale: 1,
 };
@@ -71,9 +71,9 @@ export default function RootLayout({
       lang="en"
       dir="ltr"
       suppressHydrationWarning
-      className={`${manrope.variable} ${geistMono.variable} ${vazirmatn.variable} h-full antialiased`}
+      className={`${inter.variable} ${geistMono.variable} ${vazirmatn.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#080813] text-[#EEF2F7] flex flex-col">
+      <body className="min-h-full bg-[#16181c] text-[#f0f2f5] flex flex-col">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

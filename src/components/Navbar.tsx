@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Compass, Languages, Menu, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { SITE_CONFIG } from "@/data/site";
 
@@ -32,7 +32,7 @@ export function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 18);
+      setScrolled(window.scrollY > 12);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -77,71 +77,89 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
+      className={`sticky top-0 z-40 w-full transition-colors duration-150 ${
         scrolled
-          ? "border-b border-[#A0BDDD]/14 bg-[#080813]/90 backdrop-blur-md"
-          : "border-b border-[#A0BDDD]/8 bg-[#080813]/70 backdrop-blur-sm"
+          ? "border-b border-[#2f3238] bg-[#16181c]/95 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.28)]"
+          : "border-b border-[#26292f] bg-[#16181c]/90 backdrop-blur-sm"
       }`}
     >
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
       >
-        {/* Brand Logo */}
+        {/* Brand Squircle + Wordmark (Modrinth-inspired platform header) */}
         <a
           href="#home"
           dir="ltr"
-          className="inline-flex items-baseline text-lg font-semibold tracking-[-0.03em] text-[#EEF2F7] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A0BDDD]"
+          className="group inline-flex items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1bd96a]"
         >
-          <span>{SITE_CONFIG.brand.slice(0, 2)}</span>
-          <span className="text-[#A0BDDD]">.</span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#0e6d35] bg-[#1bd96a] font-mono text-sm font-bold text-[#06130b] shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-150 group-hover:scale-105">
+            MH
+          </span>
+          <span className="text-base font-bold tracking-tight text-[#f0f2f5]">
+            {SITE_CONFIG.brand}
+          </span>
         </a>
 
-        {/* Desktop Links */}
-        <ul className="hidden items-center gap-7 md:flex">
+        {/* Centered Modrinth-style NavTabs Track */}
+        <ul className="hidden items-center gap-1 rounded-xl border border-[#2c2f36] bg-[#1d1f23] p-1 md:flex">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  className={`relative py-4 text-[13px] font-medium tracking-[0.01em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A0BDDD] ${
+                  className={`relative inline-flex items-center rounded-lg px-3.5 py-1.5 text-[13px] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1bd96a] ${
                     isActive
-                      ? "text-[#EEF2F7]"
-                      : "text-[#8C98AD] hover:text-[#EEF2F7]"
+                      ? "text-[#f0f2f5]"
+                      : "text-[#a1a8b5] hover:text-[#f0f2f5]"
                   }`}
                 >
-                  {item.label}
                   {isActive && (
                     <motion.span
-                      layoutId="nav-active-line"
+                      layoutId="nav-tab-active"
                       transition={{
                         type: "spring",
                         stiffness: 420,
                         damping: 34,
                       }}
-                      className="absolute inset-x-0 bottom-0 h-[1.5px] bg-[#A0BDDD]"
+                      className="absolute inset-0 rounded-lg bg-[#2e3239] border border-[#3d414a]"
                     />
                   )}
+                  <span className="relative z-10 flex items-center gap-1.5">
+                    {isActive && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#1bd96a]" />
+                    )}
+                    {item.label}
+                  </span>
                 </a>
               </li>
             );
           })}
         </ul>
 
-        {/* Right Controls: Crisp EN / FA text switcher + Mobile Toggle */}
-        <div className="flex items-center gap-3">
+        {/* Right Controls: Explore CTA + Language Switcher + Mobile Toggle */}
+        <div className="flex items-center gap-2">
+          <a
+            href="#projects"
+            className="mr-btn-primary hidden items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold lg:inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1bd96a]"
+          >
+            <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{t.nav.quickJump}</span>
+          </a>
+
           <button
             type="button"
             onClick={toggleLanguage}
             aria-label={t.nav.toggleLabel}
-            className="inline-flex items-center gap-1.5 border border-[#A0BDDD]/20 px-2.5 py-1 font-mono text-[11px] tracking-wider text-[#8C98AD] transition-colors duration-150 hover:border-[#A0BDDD]/50 hover:text-[#EEF2F7] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A0BDDD]"
+            className="mr-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-mono text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1bd96a]"
           >
-            <span className={lang === "en" ? "font-semibold text-[#A0BDDD]" : ""}>
+            <Languages className="h-3.5 w-3.5 text-[#1bd96a]" aria-hidden="true" />
+            <span className={lang === "en" ? "text-[#1bd96a]" : "text-[#a1a8b5]"}>
               EN
             </span>
-            <span className="text-[#A0BDDD]/30">/</span>
-            <span className={lang === "fa" ? "font-semibold text-[#A0BDDD]" : ""}>
+            <span className="text-[#42444a]">/</span>
+            <span className={lang === "fa" ? "text-[#1bd96a]" : "text-[#a1a8b5]"}>
               FA
             </span>
           </button>
@@ -151,7 +169,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-            className="inline-flex h-8 w-8 items-center justify-center border border-[#A0BDDD]/20 text-[#EEF2F7] transition-colors hover:border-[#A0BDDD]/50 md:hidden focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A0BDDD]"
+            className="mr-btn-secondary inline-flex h-9 w-9 items-center justify-center rounded-xl md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1bd96a]"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -169,10 +187,10 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.18 }}
-            className="overflow-hidden border-t border-[#A0BDDD]/12 bg-[#080813]/98 md:hidden"
+            transition={{ duration: 0.16 }}
+            className="overflow-hidden border-t border-[#2c2f36] bg-[#1d1f23] md:hidden"
           >
-            <ul className="mx-auto flex max-w-6xl flex-col divide-y divide-[#A0BDDD]/8 px-4 py-2">
+            <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3">
               {navItems.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
@@ -183,15 +201,15 @@ export function Navbar() {
                         e.preventDefault();
                         handleNavClick(item.id);
                       }}
-                      className={`flex items-center justify-between py-3 text-sm font-medium transition-colors ${
+                      className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
                         isActive
-                          ? "text-[#A0BDDD]"
-                          : "text-[#8C98AD] hover:text-[#EEF2F7]"
+                          ? "bg-[#26292f] text-[#1bd96a] border border-[#34363c]"
+                          : "text-[#a1a8b5] hover:bg-[#26292f] hover:text-[#f0f2f5]"
                       }`}
                     >
                       <span>{item.label}</span>
                       {isActive && (
-                        <span className="h-1.5 w-1.5 bg-[#A0BDDD]" />
+                        <span className="h-2 w-2 rounded-full bg-[#1bd96a]" />
                       )}
                     </a>
                   </li>

@@ -4,6 +4,8 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
   {
     id: "sensor-anomaly-detection",
     slug: "sensor-anomaly-detection",
+    emblemKey: "sensor",
+    categories: ["ai-ml", "web-dev"],
     repoName: "SensorAnomalyDetection",
     repoUrl: "https://github.com/merkavii/SensorAnomalyDetection",
     status: "completed",
@@ -102,6 +104,8 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
   {
     id: "company-knowledge-assistant",
     slug: "company-knowledge-assistant",
+    emblemKey: "knowledge",
+    categories: ["ai-ml", "deep-learning", "web-dev"],
     repoName: "CompanyKnowledgeAssistant",
     repoUrl: "https://github.com/merkavii/CompanyKnowledgeAssistant",
     status: "completed",
@@ -199,6 +203,8 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
   {
     id: "visual-search-system",
     slug: "visual-search-system",
+    emblemKey: "vision",
+    categories: ["ai-ml", "deep-learning", "computer-vision", "web-dev"],
     repoName: "VisualSearchSystem",
     repoUrl: "https://github.com/merkavii/VisualSearchSystem",
     status: "completed",
@@ -298,6 +304,8 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
   {
     id: "ai-invoice-processing",
     slug: "ai-invoice-processing",
+    emblemKey: "invoice",
+    categories: ["ai-ml", "computer-vision"],
     repoName: "IntelliInvoice",
     repoUrl: "https://github.com/merkavii/IntelliInvoice",
     status: "in-progress",

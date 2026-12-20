@@ -11,7 +11,7 @@ import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen bg-[#080813] text-[#EEF2F7]">
+    <div className="relative min-h-screen bg-[#16181c] text-[#f0f2f5]">
       <AmbientGrid />
       <div className="relative z-10 flex min-h-screen flex-col">
         <Navbar />

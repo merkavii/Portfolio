@@ -1,10 +1,18 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Image from "next/image";
-import { ArrowDownRight, ArrowUpRight, RotateCcw, Terminal } from "lucide-react";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  FolderGit2,
+  Layers,
+  RotateCcw,
+  Terminal,
+} from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { SITE_CONFIG } from "@/data/site";
+import { FEATURED_PROJECTS } from "@/data/projects";
+import { GITHUB_FALLBACK_DATA } from "@/data/githubFallback";
 import { TechLogo } from "@/components/icons/TechLogos";
 import { useSafeReducedMotion } from "@/hooks/useSafeReducedMotion";
 
@@ -33,10 +41,10 @@ function AnimatedTerminalWidget() {
       if (charIndex >= cmd.length) {
         clearInterval(typingInterval);
         setStep(1);
-        timer2 = setTimeout(() => setStep(2), 450);
-        timer3 = setTimeout(() => setStep(3), 1050);
+        timer2 = setTimeout(() => setStep(2), 400);
+        timer3 = setTimeout(() => setStep(3), 900);
       }
-    }, 42);
+    }, 36);
 
     return () => {
       clearInterval(typingInterval);
@@ -57,43 +65,49 @@ function AnimatedTerminalWidget() {
   return (
     <div
       dir="ltr"
-      className="surface-frosted rounded-md"
+      className="overflow-hidden rounded-xl border border-[#2f3238] bg-[#16181c]"
     >
       {/* Terminal Top Bar */}
-      <div className="flex items-center justify-between border-b border-[#A0BDDD]/12 px-4 py-2">
-        <span className="flex items-center gap-2 font-mono text-[11px] text-[#8C98AD]">
-          <Terminal className="h-3 w-3 text-[#A0BDDD]" aria-hidden="true" />
+      <div className="flex items-center justify-between border-b border-[#26292f] bg-[#1a1c20] px-4 py-2.5">
+        <span className="flex items-center gap-2 font-mono text-[11px] text-[#a1a8b5]">
+          <Terminal className="h-3.5 w-3.5 text-[#1bd96a]" aria-hidden="true" />
           {t.hero.terminalTitle}
         </span>
 
-        <button
-          type="button"
-          onClick={handleReplay}
-          aria-label={t.hero.terminalReplay}
-          title={t.hero.terminalReplay}
-          className="p-1 text-[#8C98AD] transition-colors hover:text-[#EEF2F7] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A0BDDD]"
-        >
-          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-        </button>
+        <div className="flex items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#1bd96a]/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#1bd96a]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#1bd96a]" />
+            {t.hero.terminalStatus}
+          </span>
+          <button
+            type="button"
+            onClick={handleReplay}
+            aria-label={t.hero.terminalReplay}
+            title={t.hero.terminalReplay}
+            className="rounded-md p-1 text-[#a1a8b5] transition-colors hover:bg-[#26292f] hover:text-[#f0f2f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1bd96a]"
+          >
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
       {/* Terminal Body */}
-      <div className="min-h-[112px] space-y-2 p-4 font-mono text-xs leading-relaxed sm:text-[13px]">
-        <div className="flex items-center gap-2 text-[#EEF2F7]">
-          <span className="select-none text-[#A0BDDD]">&gt;</span>
+      <div className="min-h-[116px] space-y-2 p-4 font-mono text-xs leading-relaxed sm:text-[13px]">
+        <div className="flex items-center gap-2 text-[#f0f2f5]">
+          <span className="select-none text-[#1bd96a]">&gt;</span>
           <span>{displayCmd}</span>
           {displayStep === 0 && (
-            <span className="inline-block h-3.5 w-1.5 bg-[#A0BDDD]" />
+            <span className="inline-block h-4 w-1.5 bg-[#1bd96a]" />
           )}
         </div>
 
         {displayStep >= 2 && (
-          <div className="pl-4 text-[#8C98AD]">{lines[1].text}</div>
+          <div className="pl-4 text-[#a1a8b5]">{lines[1].text}</div>
         )}
 
         {displayStep >= 3 && (
-          <div className="flex items-center gap-2 pl-4 text-[#C5DAF0]">
-            <span className="text-[#A0BDDD]">✓</span>
+          <div className="flex items-center gap-2 pl-4 text-[#1bd96a]">
+            <span>✓</span>
             <span>{lines[2].text}</span>
           </div>
         )}
@@ -108,69 +122,35 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative scroll-mt-16 overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28 lg:pt-28 lg:pb-32"
+      className="relative scroll-mt-16 pt-14 pb-16 sm:pt-20 sm:pb-24"
     >
-      {/* Subtle Black Iris water droplet backdrop integrated asymmetrically */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-      >
-        <Image
-          src="/images/black-iris-hero.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className={`object-cover opacity-45 ${
-            isRtl ? "object-left scale-x-[-1]" : "object-right"
-          }`}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background: isRtl
-              ? "linear-gradient(270deg, #080813 24%, rgba(8,8,19,0.86) 58%, rgba(8,8,19,0.38) 100%)"
-              : "linear-gradient(90deg, #080813 24%, rgba(8,8,19,0.86) 58%, rgba(8,8,19,0.38) 100%)",
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(8,8,19,0.5) 0%, rgba(8,8,19,0) 20%, rgba(8,8,19,0) 72%, #080813 100%)",
-          }}
-        />
-      </div>
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        {/* Left Content Column */}
+        <div className="space-y-6 lg:col-span-7">
+          <div className="inline-flex items-center gap-2 rounded-lg border border-[#34363c] bg-[#26292f] px-3 py-1">
+            <span className="h-2 w-2 rounded-full bg-[#1bd96a]" />
+            <span className="font-mono text-xs font-semibold tracking-wider text-[#f0f2f5]">
+              {t.hero.label}
+            </span>
+          </div>
 
-      <div className="relative z-10 mx-auto grid max-w-6xl items-end gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        {/* Left Editorial Column */}
-        <div className="space-y-7 lg:col-span-7">
-          <p
-            dir="ltr"
-            className={`font-mono text-xs tracking-[0.18em] text-[#A0BDDD] ${
-              isRtl ? "text-right" : "text-left"
-            }`}
-          >
-            {t.hero.label}
-          </p>
-
-          <div className="space-y-3">
-            <h1 className="text-4xl font-medium tracking-[-0.035em] text-[#EEF2F7] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]">
+          <div className="space-y-2.5">
+            <h1 className="text-4xl font-bold tracking-[-0.03em] text-[#f0f2f5] sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
               {t.hero.heading}
             </h1>
-            <p className="text-base font-normal tracking-[-0.01em] text-[#A0BDDD] sm:text-lg">
+            <p className="text-base font-semibold text-[#1bd96a] sm:text-lg">
               {t.hero.role}
             </p>
           </div>
 
-          <p className="max-w-[52ch] text-[15px] leading-[1.75] text-[#B8C3D6] sm:text-base">
+          <p className="max-w-[54ch] text-[15px] leading-[1.7] text-[#a1a8b5] sm:text-base">
             {t.hero.description}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-sm bg-[#A0BDDD] px-5 py-2.5 text-sm font-medium text-[#080813] transition-colors duration-150 hover:bg-[#C5DAF0] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A0BDDD] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080813]"
+              className="mr-btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1bd96a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#16181c]"
             >
               <span>{t.hero.exploreProjects}</span>
               <ArrowDownRight
@@ -183,18 +163,64 @@ export function HeroSection() {
               href={SITE_CONFIG.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-sm border border-[#A0BDDD]/25 bg-[#080813]/70 px-5 py-2.5 text-sm font-medium text-[#EEF2F7] transition-colors duration-150 hover:border-[#A0BDDD]/60 hover:bg-[#0D1020] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A0BDDD]"
+              className="mr-btn-secondary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1bd96a]"
             >
-              <TechLogo iconKey="github" className="h-4 w-4 text-[#EEF2F7]" />
+              <TechLogo iconKey="github" className="h-4 w-4 text-[#f0f2f5]" />
               <span>{t.hero.visitGithub}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#8C98AD]" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4 text-[#a1a8b5]" aria-hidden="true" />
             </a>
           </div>
         </div>
 
-        {/* Right Column: Clean Interactive Terminal Widget */}
-        <div className="lg:col-span-5">
+        {/* Right Platform Workspace Module (Modrinth-style raised surface container) */}
+        <div className="rounded-2xl border border-[#2f3238] bg-[#1d1f23] p-3.5 shadow-[0_12px_32px_rgba(0,0,0,0.35)] lg:col-span-5">
+          <div className="mb-3 flex items-center justify-between px-1">
+            <span className="text-xs font-semibold text-[#a1a8b5]">
+              {t.hero.visualCaption}
+            </span>
+            <span dir="ltr" className="font-mono text-[11px] text-[#767f90]">
+              @merkavii
+            </span>
+          </div>
+
           <AnimatedTerminalWidget />
+
+          {/* Functional Quick-Jump Tiles */}
+          <div className="mt-3 grid grid-cols-2 gap-2.5">
+            <a
+              href="#projects"
+              className="mr-card mr-card-interactive flex items-center gap-2.5 rounded-xl p-2.5 sm:gap-3 sm:p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1bd96a]"
+            >
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1bd96a]/15 text-[#1bd96a] sm:h-9 sm:w-9">
+                <Layers className="h-4 w-4" aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <div className="font-mono text-base font-bold text-[#f0f2f5]">
+                  {FEATURED_PROJECTS.length}
+                </div>
+                <div className="text-[11px] leading-tight text-[#a1a8b5]">
+                  {t.hero.statProjects}
+                </div>
+              </div>
+            </a>
+
+            <a
+              href="#github"
+              className="mr-card mr-card-interactive flex items-center gap-2.5 rounded-xl p-2.5 sm:gap-3 sm:p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1bd96a]"
+            >
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#34363c] text-[#f0f2f5] sm:h-9 sm:w-9">
+                <FolderGit2 className="h-4 w-4" aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <div className="font-mono text-base font-bold text-[#f0f2f5]">
+                  {GITHUB_FALLBACK_DATA.profile.publicRepos}+
+                </div>
+                <div className="text-[11px] leading-tight text-[#a1a8b5]">
+                  {t.hero.statRepos}
+                </div>
+              </div>
+            </a>
+          </div>
         </div>
       </div>
     </section>

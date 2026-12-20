@@ -11,63 +11,60 @@ export function ExpertiseSection() {
   return (
     <section
       id="expertise"
-      className="scroll-mt-16 border-t border-[#A0BDDD]/12 py-20 sm:py-28"
+      className="scroll-mt-16 border-t border-[#26292f] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 grid gap-4 lg:grid-cols-12 lg:items-end">
-          <div className="space-y-3 lg:col-span-5">
-            <p className="font-mono text-xs tracking-[0.16em] text-[#A0BDDD]">
+        <div className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl space-y-2">
+            <p className="font-mono text-xs font-semibold tracking-wider text-[#1bd96a]">
               {t.expertise.eyebrow}
             </p>
-            <h2 className="text-2xl font-medium tracking-[-0.025em] text-[#EEF2F7] sm:text-3xl">
+            <h2 className="text-2xl font-bold tracking-tight text-[#f0f2f5] sm:text-3xl">
               {t.expertise.title}
             </h2>
+            <p className="text-sm leading-relaxed text-[#a1a8b5] sm:text-[15px]">
+              {t.expertise.subtitle}
+            </p>
           </div>
-          <p className="max-w-[54ch] text-[15px] leading-[1.7] text-[#8C98AD] lg:col-span-7">
-            {t.expertise.subtitle}
-          </p>
         </div>
 
-        {/* Unboxed Swiss Index Rows — Zero rounded cards or bordered chip clutter */}
-        <div className="divide-y divide-[#A0BDDD]/12 border-y border-[#A0BDDD]/12">
+        {/* Categorized Layered Modules (Balanced 3-col grid with clean last row span) */}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SKILL_CATEGORIES.map((category, idx) => (
             <article
               key={category.id}
-              className="grid gap-5 py-6 transition-colors duration-150 hover:bg-[#A0BDDD]/[0.02] lg:grid-cols-12 lg:items-center lg:gap-8"
+              className={`mr-card mr-card-interactive flex flex-col justify-between rounded-2xl p-5 ${
+                category.id === "tools" ? "sm:col-span-2 lg:col-span-3" : ""
+              }`}
             >
-              {/* Category Identity */}
-              <div className="flex items-start gap-4 lg:col-span-5">
-                <span className="mt-1 font-mono text-xs text-[#8C98AD]/70">
-                  0{idx + 1}
-                </span>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2.5">
-                    <TechLogo
-                      iconKey={category.iconKey}
-                      className="h-4 w-4 shrink-0 text-[#A0BDDD]"
-                    />
-                    <h3 className="text-base font-medium text-[#EEF2F7]">
+              <div>
+                <div className="mb-3 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] border border-[#34363c] bg-[#1d1f23] text-[#1bd96a]">
+                      <TechLogo iconKey={category.iconKey} className="h-5 w-5" />
+                    </div>
+                    <h3 className="text-base font-bold text-[#f0f2f5]">
                       {category.title[lang]}
                     </h3>
                   </div>
-                  <p className="text-[13px] leading-[1.6] text-[#8C98AD]">
-                    {category.subtitle[lang]}
-                  </p>
+                  <span className="font-mono text-xs font-semibold text-[#767f90]">
+                    0{idx + 1}
+                  </span>
                 </div>
+
+                <p className="mb-4 text-xs leading-relaxed text-[#a1a8b5]">
+                  {category.subtitle[lang]}
+                </p>
               </div>
 
-              {/* Clean Borderless Technology Flow */}
-              <ul className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:col-span-7">
+              <ul className="flex flex-wrap gap-2">
                 {category.items.map((skill) => (
                   <li
                     key={skill.id}
                     dir="ltr"
-                    className="inline-flex items-center gap-2 text-sm font-normal text-[#DCE4F0]"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#34363c] bg-[#1d1f23] px-3 py-1.5 text-xs font-semibold text-[#f0f2f5] transition-colors hover:border-[#4b505c]"
                   >
-                    <TechLogo
-                      iconKey={skill.iconKey}
-                      className="h-4 w-4 shrink-0 opacity-90"
-                    />
+                    <TechLogo iconKey={skill.iconKey} className="h-4 w-4 shrink-0" />
                     <span>{skill.name}</span>
                   </li>
                 ))}

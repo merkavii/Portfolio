@@ -1,32 +1,45 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #080813;
-  --bg-surface: #0b0d1b;
-  --bg-elevated: #101427;
-  --accent: #a0bddd;
-  --accent-bright: #c5daf0;
-  --text-primary: #eef2f7;
-  --text-secondary: #8c98ad;
-  --border-hairline: rgba(160, 189, 221, 0.14);
-  --border-strong: rgba(160, 189, 221, 0.28);
+  /* Modrinth-inspired layered dark surface system */
+  --surface-1: #16181c;
+  --surface-1-5: #1a1c20;
+  --surface-2: #1d1f23;
+  --surface-3: #26292f;
+  --surface-4: #34363c;
+  --surface-5: #42444a;
+
+  /* Brand & semantic tokens */
+  --brand: #1bd96a;
+  --brand-hover: #25e575;
+  --brand-stroke: #0e6d35;
+  --brand-highlight: rgba(27, 217, 106, 0.16);
+  --brand-contrast: #06130b;
+
+  --text-primary: #f0f2f5;
+  --text-secondary: #a1a8b5;
+  --text-muted: #767f90;
+
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.28);
+  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 @theme inline {
-  --color-background: var(--bg-primary);
-  --color-card: var(--bg-surface);
-  --color-elevated: var(--bg-elevated);
-  --color-accent: var(--accent);
+  --color-background: var(--surface-1);
+  --color-surface: var(--surface-2);
+  --color-card: var(--surface-3);
+  --color-elevated: var(--surface-4);
+  --color-accent: var(--brand);
   --color-foreground: var(--text-primary);
   --color-muted: var(--text-secondary);
-  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
   --font-persian: var(--font-vazirmatn), system-ui, sans-serif;
 }
 
 html {
-  background-color: #080813;
-  color: #eef2f7;
+  background-color: var(--surface-1);
+  color: var(--text-primary);
   scroll-behavior: smooth;
   color-scheme: dark;
 }
@@ -38,10 +51,9 @@ html {
 }
 
 body {
-  background-color: #080813;
-  color: #eef2f7;
-  font-family: var(--font-manrope), system-ui, sans-serif;
-  font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+  background-color: var(--surface-1);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -49,37 +61,85 @@ body {
 
 html[lang="fa"] body,
 html[dir="rtl"] body {
-  font-family: var(--font-vazirmatn), var(--font-manrope), system-ui, sans-serif;
-  font-feature-settings: normal;
+  font-family: var(--font-vazirmatn), var(--font-inter), system-ui, sans-serif;
 }
 
 ::selection {
-  background-color: rgba(160, 189, 221, 0.25);
-  color: #eef2f7;
+  background-color: rgba(27, 217, 106, 0.28);
+  color: #f0f2f5;
 }
 
-/* Restrained frosted surface reserved strictly for overlays & terminal */
-.surface-frosted {
-  background: rgba(8, 8, 19, 0.84);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(160, 189, 221, 0.16);
+/* Modrinth-inspired tactile card & button utilities */
+.mr-card {
+  background-color: var(--surface-3);
+  border: 1px solid var(--surface-4);
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Minimal custom scrollbar */
+.mr-card-interactive:hover {
+  background-color: #2b2e35;
+  border-color: var(--surface-5);
+}
+
+.mr-btn-primary {
+  background-color: var(--brand);
+  color: var(--brand-contrast);
+  border: 1px solid var(--brand-stroke);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 2px 6px rgba(0, 0, 0, 0.3);
+  transition:
+    filter 150ms ease,
+    transform 60ms ease;
+}
+
+.mr-btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.mr-btn-primary:active {
+  transform: scale(0.97);
+}
+
+.mr-btn-secondary {
+  background-color: var(--surface-4);
+  color: var(--text-primary);
+  border: 1px solid var(--surface-5);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 60ms ease;
+}
+
+.mr-btn-secondary:hover {
+  background-color: #3d4048;
+  border-color: #545863;
+}
+
+.mr-btn-secondary:active {
+  transform: scale(0.97);
+}
+
+/* Clean custom scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #080813;
+  background: var(--surface-1);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1a2138;
+  background: var(--surface-4);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2b3659;
+  background: var(--surface-5);
 }

@@ -35,6 +35,12 @@ export interface TechStackNode {
 
 export type ProjectStatus = "completed" | "in-progress";
 
+export type ProjectCategory =
+  | "ai-ml"
+  | "deep-learning"
+  | "computer-vision"
+  | "web-dev";
+
 export interface ArchitectureStep {
   label: string;
   detail: LocalizedText;
@@ -43,6 +49,8 @@ export interface ArchitectureStep {
 export interface ProjectItem {
   id: string;
   slug: string;
+  emblemKey: "sensor" | "knowledge" | "vision" | "invoice";
+  categories: ProjectCategory[];
   title: LocalizedText;
   shortDescription: LocalizedText;
   status: ProjectStatus;

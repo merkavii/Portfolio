@@ -12,49 +12,49 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="scroll-mt-16 border-t border-[#A0BDDD]/12 py-20 sm:py-28"
+      className="scroll-mt-16 border-t border-[#26292f] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left Open Editorial Narrative */}
-          <div className="space-y-5 lg:col-span-5">
-            <p className="font-mono text-xs tracking-[0.16em] text-[#A0BDDD]">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Narrative */}
+          <div className="space-y-4 lg:col-span-5">
+            <p className="font-mono text-xs font-semibold tracking-wider text-[#1bd96a]">
               {t.about.eyebrow}
             </p>
-            <h2 className="text-2xl font-medium tracking-[-0.025em] text-[#EEF2F7] sm:text-3xl">
+            <h2 className="text-2xl font-bold tracking-tight text-[#f0f2f5] sm:text-3xl">
               {t.about.title}
             </h2>
-            <div className="max-w-[46ch] space-y-4 text-[15px] leading-[1.75] text-[#8C98AD]">
+            <div className="max-w-[46ch] space-y-3.5 text-[15px] leading-[1.7] text-[#a1a8b5]">
               <p>{t.about.paragraph1}</p>
               <p>{t.about.paragraph2}</p>
             </div>
           </div>
 
-          {/* Right Swiss Hairline-Divided List (Zero boxed icon cards) */}
-          <div className="divide-y divide-[#A0BDDD]/12 border-y border-[#A0BDDD]/12 lg:col-span-7">
+          {/* Right Modrinth-style Layered Feature Cards */}
+          <div className="grid gap-3.5 lg:col-span-7">
             {t.about.pillars.map((pillar, index) => {
               const Icon = PILLAR_ICONS[index % PILLAR_ICONS.length];
               return (
                 <div
                   key={pillar.title}
-                  className="grid gap-3 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+                  className="mr-card mr-card-interactive flex items-start gap-4 rounded-2xl p-5"
                 >
-                  <div className="flex items-center gap-3 sm:col-span-5">
-                    <span className="font-mono text-xs text-[#8C98AD]/70">
-                      0{index + 1}
-                    </span>
-                    <Icon
-                      className="h-4 w-4 shrink-0 text-[#A0BDDD]"
-                      aria-hidden="true"
-                    />
-                    <h3 className="text-[15px] font-medium text-[#EEF2F7]">
-                      {pillar.title}
-                    </h3>
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-[#1bd96a]/25 bg-[#1bd96a]/12 text-[#1bd96a]">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-
-                  <p className="text-sm leading-[1.7] text-[#8C98AD] sm:col-span-7">
-                    {pillar.description}
-                  </p>
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex items-center justify-between gap-3">
+                      <h3 className="text-base font-bold text-[#f0f2f5]">
+                        {pillar.title}
+                      </h3>
+                      <span className="font-mono text-xs font-semibold text-[#767f90]">
+                        0{index + 1}
+                      </span>
+                    </div>
+                    <p className="text-sm leading-relaxed text-[#a1a8b5]">
+                      {pillar.description}
+                    </p>
+                  </div>
                 </div>
               );
             })}

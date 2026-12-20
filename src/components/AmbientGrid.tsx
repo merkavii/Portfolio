@@ -6,14 +6,19 @@ export function AmbientGrid() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 bg-[#080813]"
+      className="pointer-events-none fixed inset-0 z-0 bg-[#16181c]"
     >
-      {/* Subtle cold vertical depth gradient without decorative glowing orbs */}
+      {/* Subtle Modrinth-inspired dark structural dot matrix masked at edges */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 opacity-45"
         style={{
-          background:
-            "radial-gradient(ellipse 80% 45% at 75% 0%, rgba(160, 189, 221, 0.055) 0%, rgba(8, 8, 19, 0) 70%)",
+          backgroundImage:
+            "radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+          maskImage:
+            "radial-gradient(ellipse 85% 60% at 50% 0%, #000 35%, transparent 100%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 85% 60% at 50% 0%, #000 35%, transparent 100%)",
         }}
       />
     </div>

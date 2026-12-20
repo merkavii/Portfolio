@@ -1,4 +1,4 @@
-import type { Language } from "@/types/portfolio";
+import type { Language, ProjectCategory } from "@/types/portfolio";
 
 export interface TranslationDictionary {
   meta: {
@@ -15,6 +15,7 @@ export interface TranslationDictionary {
     toggleLabel: string;
     openMenu: string;
     closeMenu: string;
+    quickJump: string;
   };
   hero: {
     label: string;
@@ -27,6 +28,9 @@ export interface TranslationDictionary {
     terminalReplay: string;
     terminalStatus: string;
     visualCaption: string;
+    statProjects: string;
+    statRepos: string;
+    statFocus: string;
   };
   about: {
     eyebrow: string;
@@ -47,6 +51,7 @@ export interface TranslationDictionary {
     eyebrow: string;
     title: string;
     subtitle: string;
+    allLayers: string;
     layers: {
       core: string;
       ml: string;
@@ -62,8 +67,26 @@ export interface TranslationDictionary {
     statusInProgress: string;
     viewDetails: string;
     viewRepo: string;
+    quickExpand: string;
+    quickCollapse: string;
+    architectureLabel: string;
+    highlightsLabel: string;
+    searchPlaceholder: string;
+    clearSearch: string;
+    emptyTitle: string;
+    emptySubtitle: string;
+    viewList: string;
+    viewGrid: string;
+    showingCount: string;
+    categories: Record<"all" | ProjectCategory, string>;
     modal: {
       close: string;
+      tabOverview: string;
+      tabDetails: string;
+      sidebarMetadata: string;
+      sidebarStatus: string;
+      sidebarCategories: string;
+      sidebarRepo: string;
       problem: string;
       solution: string;
       architecture: string;
@@ -130,10 +153,11 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       toggleLabel: "Switch language to Persian",
       openMenu: "Open navigation menu",
       closeMenu: "Close navigation menu",
+      quickJump: "Explore",
     },
     hero: {
-      label: "HELLO, WORLD_",
-      heading: "Mohammad Hossein.",
+      label: "HELLO WORLD",
+      heading: "Mohammad Hossein",
       role: "AI Engineer | Machine Learning Developer",
       description:
         "I build intelligent systems and transform machine learning concepts into practical, real-world applications.",
@@ -142,7 +166,10 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       terminalTitle: "merkavii@ai-lab: ~/workspace",
       terminalReplay: "Replay",
       terminalStatus: "online",
-      visualCaption: "Embedding Space • Inference Graph",
+      visualCaption: "Developer Workspace",
+      statProjects: "Featured Systems",
+      statRepos: "Public Repos",
+      statFocus: "ML · RAG · Vision",
     },
     about: {
       eyebrow: "01 / ABOUT",
@@ -180,6 +207,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       title: "Engineering Stack Visualization",
       subtitle:
         "How the tools in my workflow connect across data preparation, modeling, retrieval, and API delivery.",
+      allLayers: "All Layers",
       layers: {
         core: "Core Languages",
         ml: "ML & Deep Learning",
@@ -189,15 +217,40 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     },
     projects: {
       eyebrow: "04 / FEATURED WORK",
-      title: "Featured Projects",
+      title: "Project Explorer",
       subtitle:
-        "Selected engineering projects from my GitHub repositories, documented with real architecture and implementation details.",
+        "Browse and filter selected AI, computer vision, and backend systems with architecture breakdowns and source repositories.",
       statusCompleted: "Implemented",
       statusInProgress: "In Progress",
-      viewDetails: "Architecture & Details",
-      viewRepo: "GitHub Repository",
+      viewDetails: "Inspect System",
+      viewRepo: "GitHub",
+      quickExpand: "Quick Preview",
+      quickCollapse: "Hide Preview",
+      architectureLabel: "Pipeline",
+      highlightsLabel: "Key Highlights",
+      searchPlaceholder: "Search projects by title or technology...",
+      clearSearch: "Reset filters",
+      emptyTitle: "No matching projects found",
+      emptySubtitle:
+        "Try clearing the search query or switching to another category filter.",
+      viewList: "List view",
+      viewGrid: "Grid view",
+      showingCount: "Showing",
+      categories: {
+        all: "All Projects",
+        "ai-ml": "AI / ML",
+        "deep-learning": "Deep Learning",
+        "computer-vision": "Computer Vision",
+        "web-dev": "Web Development",
+      },
       modal: {
         close: "Close project details",
+        tabOverview: "Overview & Architecture",
+        tabDetails: "Features & Challenges",
+        sidebarMetadata: "Project Metadata",
+        sidebarStatus: "Status",
+        sidebarCategories: "Domains",
+        sidebarRepo: "Repository",
         problem: "Problem Statement",
         solution: "Solution",
         architecture: "System Architecture",
@@ -265,10 +318,11 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       toggleLabel: "تغییر زبان به انگلیسی",
       openMenu: "باز کردن منوی ناوبری",
       closeMenu: "بستن منوی ناوبری",
+      quickJump: "مشاهده پروژه‌ها",
     },
     hero: {
-      label: "HELLO, WORLD_",
-      heading: "محمدحسین.",
+      label: "سلام دنیا",
+      heading: "محمدحسین",
       role: "مهندس هوش مصنوعی | توسعه‌دهنده یادگیری ماشین",
       description:
         "من سیستم‌های هوشمند می‌سازم و مفاهیم یادگیری ماشین را به راهکارهای کاربردی در دنیای واقعی تبدیل می‌کنم.",
@@ -277,7 +331,10 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       terminalTitle: "merkavii@ai-lab: ~/workspace",
       terminalReplay: "اجرای مجدد",
       terminalStatus: "فعال",
-      visualCaption: "فضای برداری • گراف استنتاج",
+      visualCaption: "محیط کار مهندسی",
+      statProjects: "سیستم شاخص",
+      statRepos: "مخزن عمومی",
+      statFocus: "ML · RAG · بینایی",
     },
     about: {
       eyebrow: "۰۱ / درباره من",
@@ -315,6 +372,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       title: "نمای بصری استک فنی",
       subtitle:
         "ارتباط تکنولوژی‌ها در جریان کار من از پردازش داده و مدل‌سازی تا بازیابی برداری و ارائه API.",
+      allLayers: "همه لایه‌ها",
       layers: {
         core: "زبان‌های پایه",
         ml: "یادگیری ماشین و عمیق",
@@ -323,16 +381,41 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       },
     },
     projects: {
-      eyebrow: "۰۴ / پروژه‌های برگزیده",
+      eyebrow: "۰۴ / کاوشگر پروژه‌ها",
       title: "پروژه‌های شاخص",
       subtitle:
-        "مجموعه‌ای از پروژه‌های مهندسی من در گیت‌هاب با جزئیات واقعی معماری، چالش‌ها و پیاده‌سازی.",
+        "جستجو و فیلتر پروژه‌های هوش مصنوعی، بینایی ماشین و توسعه وب همراه با جزئیات معماری و لینک مخازن گیت‌هاب.",
       statusCompleted: "پیاده‌سازی‌شده",
       statusInProgress: "در حال توسعه",
-      viewDetails: "معماری و جزئیات",
-      viewRepo: "مخزن گیت‌هاب",
+      viewDetails: "بررسی سیستم",
+      viewRepo: "گیت‌هاب",
+      quickExpand: "پیش‌نمایش سریع",
+      quickCollapse: "بستن پیش‌نمایش",
+      architectureLabel: "جریان معماری",
+      highlightsLabel: "نکات کلیدی",
+      searchPlaceholder: "جستجو بر اساس نام پروژه یا تکنولوژی...",
+      clearSearch: "پاک کردن فیلترها",
+      emptyTitle: "پروژه‌ای با این فیلتر پیدا نشد",
+      emptySubtitle:
+        "عبارت جستجو را تغییر دهید یا دسته‌بندی دیگری را انتخاب کنید.",
+      viewList: "نمای فهرستی",
+      viewGrid: "نمای شبکه‌ای",
+      showingCount: "نمایش",
+      categories: {
+        all: "همه پروژه‌ها",
+        "ai-ml": "هوش مصنوعی / ML",
+        "deep-learning": "یادگیری عمیق",
+        "computer-vision": "بینایی ماشین",
+        "web-dev": "توسعه وب",
+      },
       modal: {
         close: "بستن جزئیات پروژه",
+        tabOverview: "نمای کلی و معماری",
+        tabDetails: "ویژگی‌ها و چالش‌ها",
+        sidebarMetadata: "اطلاعات پروژه",
+        sidebarStatus: "وضعیت",
+        sidebarCategories: "حوزه‌ها",
+        sidebarRepo: "مخزن کد",
         problem: "بیان مسئله",
         solution: "راه‌حل مهندسی",
         architecture: "معماری سیستم",

@@ -2,6 +2,7 @@
 
 import React from "react";
 import {
+  Activity,
   Binary,
   BookOpen,
   Boxes,
@@ -10,6 +11,7 @@ import {
   Cpu,
   Database,
   Eye,
+  FileScan,
   Flame,
   GitBranch,
   Globe,
@@ -162,7 +164,7 @@ export function TechLogo({ iconKey, className = "w-5 h-5" }: TechIconProps) {
           className={className}
         >
           <circle cx="12" cy="12" r="8.5" stroke="#5389B7" strokeWidth="1.6" />
-          <path d="M12 12 18 7.5" stroke="#A0BDDD" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M12 12 18 7.5" stroke="#1bd96a" strokeWidth="1.8" strokeLinecap="round" />
           <path d="M12 12 7 15.5" stroke="#F59E0B" strokeWidth="1.8" strokeLinecap="round" />
           <path d="M12 12v7" stroke="#38BDF8" strokeWidth="1.8" strokeLinecap="round" />
           <circle cx="12" cy="12" r="1.6" fill="#F2F5FA" />
@@ -206,16 +208,16 @@ export function TechLogo({ iconKey, className = "w-5 h-5" }: TechIconProps) {
             width="10"
             height="10"
             rx="2.5"
-            stroke="#A0BDDD"
+            stroke="#1bd96a"
             strokeWidth="1.7"
           />
           <circle
             cx="15"
             cy="14"
             r="5.5"
-            stroke="#6E8CAE"
+            stroke="#38BDF8"
             strokeWidth="1.7"
-            fill="#080813"
+            fill="#16181c"
             fillOpacity="0.6"
           />
           <path
@@ -235,11 +237,11 @@ export function TechLogo({ iconKey, className = "w-5 h-5" }: TechIconProps) {
           aria-hidden="true"
           className={className}
         >
-          <circle cx="6" cy="7" r="2" fill="#6E8CAE" />
-          <circle cx="18" cy="6" r="2" fill="#A0BDDD" />
+          <circle cx="6" cy="7" r="2" fill="#38BDF8" />
+          <circle cx="18" cy="6" r="2" fill="#1bd96a" />
           <circle cx="12" cy="12" r="2.4" fill="#F2F5FA" />
-          <circle cx="7" cy="18" r="2" fill="#6E8CAE" />
-          <circle cx="18" cy="17" r="2" fill="#A0BDDD" />
+          <circle cx="7" cy="18" r="2" fill="#38BDF8" />
+          <circle cx="18" cy="17" r="2" fill="#1bd96a" />
           <path
             d="M7.7 8.3 10.3 10.6M16.3 7.3 13.7 10.4M8.6 16.5 10.5 13.8M16.4 15.8 13.8 13.5"
             stroke="#8F9BB0"
@@ -279,7 +281,7 @@ export function TechLogo({ iconKey, className = "w-5 h-5" }: TechIconProps) {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <path d="M7.5 15h9" stroke="#A0BDDD" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M7.5 15h9" stroke="#1bd96a" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
       );
 
@@ -403,4 +405,36 @@ export function CodeBracketIcon({
   className?: string;
 }) {
   return <Braces className={className} aria-hidden="true" />;
+}
+
+export function ProjectEmblem({
+  emblemKey,
+  size = "md",
+}: {
+  emblemKey: "sensor" | "knowledge" | "vision" | "invoice";
+  size?: "md" | "lg";
+}) {
+  const boxClass =
+    size === "lg"
+      ? "h-16 w-16 rounded-[16px]"
+      : "h-14 w-14 rounded-[14px]";
+  const iconClass = size === "lg" ? "h-7 w-7" : "h-6 w-6";
+
+  const styles: Record<typeof emblemKey, string> = {
+    sensor: "bg-[#192822] border-[#1bd96a]/30 text-[#1bd96a]",
+    knowledge: "bg-[#1b2430] border-[#38bdf8]/30 text-[#38bdf8]",
+    vision: "bg-[#1e262c] border-[#1bd96a]/30 text-[#1bd96a]",
+    invoice: "bg-[#2b2419] border-[#f5a623]/30 text-[#f5a623]",
+  };
+
+  return (
+    <div
+      className={`flex shrink-0 items-center justify-center border shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] ${boxClass} ${styles[emblemKey]}`}
+    >
+      {emblemKey === "sensor" && <Activity className={iconClass} aria-hidden="true" />}
+      {emblemKey === "knowledge" && <BookOpen className={iconClass} aria-hidden="true" />}
+      {emblemKey === "vision" && <ScanSearch className={iconClass} aria-hidden="true" />}
+      {emblemKey === "invoice" && <FileScan className={iconClass} aria-hidden="true" />}
+    </div>
+  );
 }

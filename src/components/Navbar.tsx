@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Compass, Languages, Menu, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { SITE_CONFIG } from "@/data/site";
+import { NavRadioSwitch } from "@/components/NavRadioSwitch";
+import { useSafeReducedMotion } from "@/hooks/useSafeReducedMotion";
 
 const SECTION_IDS = [
   "home",
@@ -15,11 +17,18 @@ const SECTION_IDS = [
   "contact",
 ] as const;
 
+function easeInOutCubic(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
 export function Navbar() {
-  const { lang, toggleLanguage, t } = useLanguage();
+  const { lang, isRtl, toggleLanguage, t } = useLanguage();
+  const shouldReduceMotion = useSafeReducedMotion();
   const [activeSection, setActiveSection] = useState<string>("home");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const programmaticScrollUntilRef = useRef<number>(0);
+  const scrollRafRef = useRef<number | null>(null);
 
   const navItems = [
     { id: "home", label: t.nav.home },
@@ -30,18 +39,33 @@ export function Navbar() {
     { id: "contact", label: t.nav.contact },
   ];
 
+  const cancelActiveScroll = useCallback(() => {
+    if (scrollRafRef.current !== null) {
+      window.cancelAnimationFrame(scrollRafRef.current);
+      scrollRafRef.current = null;
+    }
+  }, []);
+
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 12);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("wheel", cancelActiveScroll, { passive: true });
+    window.addEventListener("touchstart", cancelActiveScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", cancelActiveScroll);
+      window.removeEventListener("touchstart", cancelActiveScroll);
+      cancelActiveScroll();
+    };
+  }, [cancelActiveScroll]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
+        if (Date.now() < programmaticScrollUntilRef.current) return;
         for (const entry of entries) {
           if (entry.isIntersecting) {
             setActiveSection(entry.target.id);
@@ -67,13 +91,52 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const handleNavClick = (id: string) => {
-    setMobileOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const handleNavClick = useCallback(
+    (id: string) => {
+      setMobileOpen(false);
+      setActiveSection(id);
+      cancelActiveScroll();
+
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      const headerOffset = 64;
+      const targetY =
+        id === "home"
+          ? 0
+          : Math.max(
+              0,
+              el.getBoundingClientRect().top + window.scrollY - headerOffset
+            );
+
+      const startY = window.scrollY;
+      const distance = targetY - startY;
+      const duration = shouldReduceMotion ? 260 : 540;
+      programmaticScrollUntilRef.current = Date.now() + duration + 120;
+
+      if (Math.abs(distance) < 2) {
+        window.scrollTo(0, targetY);
+        return;
+      }
+
+      const startTime = performance.now();
+      const step = (now: number) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        const eased = easeInOutCubic(progress);
+        window.scrollTo({ top: startY + distance * eased, behavior: "instant" });
+
+        if (progress < 1) {
+          scrollRafRef.current = window.requestAnimationFrame(step);
+        } else {
+          scrollRafRef.current = null;
+        }
+      };
+
+      scrollRafRef.current = window.requestAnimationFrame(step);
+    },
+    [cancelActiveScroll, shouldReduceMotion]
+  );
 
   return (
     <header
@@ -85,13 +148,17 @@ export function Navbar() {
     >
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8"
       >
-        {/* Brand Squircle + Wordmark (Modrinth-inspired platform header) */}
+        {/* Brand Squircle + Wordmark */}
         <a
           href="#home"
           dir="ltr"
-          className="group inline-flex items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1bd96a]"
+          onClick={(e) => {
+            e.preventDefault();
+            handleNavClick("home");
+          }}
+          className="group inline-flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1bd96a]"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#0e6d35] bg-[#1bd96a] font-mono text-sm font-bold text-[#06130b] shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-150 group-hover:scale-105">
             MH
@@ -101,47 +168,22 @@ export function Navbar() {
           </span>
         </a>
 
-        {/* Centered Modrinth-style NavTabs Track */}
-        <ul className="hidden items-center gap-1 rounded-xl border border-[#2c2f36] bg-[#1d1f23] p-1 md:flex">
-          {navItems.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  className={`relative inline-flex items-center rounded-lg px-3.5 py-1.5 text-[13px] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1bd96a] ${
-                    isActive
-                      ? "text-[#f0f2f5]"
-                      : "text-[#a1a8b5] hover:text-[#f0f2f5]"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-tab-active"
-                      transition={{
-                        type: "spring",
-                        stiffness: 420,
-                        damping: 34,
-                      }}
-                      className="absolute inset-0 rounded-lg bg-[#2e3239] border border-[#3d414a]"
-                    />
-                  )}
-                  <span className="relative z-10 flex items-center gap-1.5">
-                    {isActive && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#1bd96a]" />
-                    )}
-                    {item.label}
-                  </span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        {/* Uiverse.io Radio Switch Adapted for Smooth Site Navigation */}
+        <NavRadioSwitch
+          items={navItems}
+          activeId={activeSection}
+          isRtl={isRtl}
+          onSelect={handleNavClick}
+        />
 
         {/* Right Controls: Explore CTA + Language Switcher + Mobile Toggle */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <a
             href="#projects"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick("projects");
+            }}
             className="mr-btn-primary hidden items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold lg:inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1bd96a]"
           >
             <Compass className="h-3.5 w-3.5" aria-hidden="true" />

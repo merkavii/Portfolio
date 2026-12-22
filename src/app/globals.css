@@ -125,6 +125,109 @@ html[dir="rtl"] body {
   transform: scale(0.97);
 }
 
+/*
+ * From Uiverse.io by Xtenso - https://uiverse.io/Xtenso/bad-earwig-37
+ * MIT License, Copyright (c) Xtenso (Stefan Borisov)
+ * Adapted to match the site's Modrinth-inspired dark surface palette
+ */
+.uiverse-nav-switch {
+  border: 1.5px solid var(--surface-4);
+  border-radius: 30px;
+  position: relative;
+  align-items: center;
+  height: 44px;
+  width: 500px;
+  max-width: 100%;
+  background-color: var(--surface-2);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  user-select: none;
+  transition: border-color 0.2s ease;
+}
+
+.uiverse-nav-switch:focus-within {
+  border-color: rgba(27, 217, 106, 0.55);
+}
+
+@media (min-width: 1024px) {
+  .uiverse-nav-switch {
+    width: 564px;
+  }
+}
+
+.uiverse-nav-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.uiverse-nav-option {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 6px;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  border: none;
+  border-radius: 30px;
+  position: relative;
+  z-index: 1;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition:
+    color 0.35s ease,
+    font-weight 0.35s ease;
+}
+
+.uiverse-nav-option:hover {
+  color: var(--text-primary);
+}
+
+.uiverse-nav-input:checked + .uiverse-nav-option {
+  color: var(--brand-contrast);
+  font-weight: 700;
+}
+
+.uiverse-nav-input:focus-visible + .uiverse-nav-option {
+  outline: 2px solid var(--brand);
+  outline-offset: -4px;
+}
+
+.uiverse-nav-background {
+  position: absolute;
+  height: 33px;
+  background-color: var(--brand);
+  top: 4px;
+  inset-inline-start: 4px;
+  border-radius: 30px;
+  pointer-events: none;
+  will-change: transform;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 2px 8px rgba(27, 217, 106, 0.22);
+  transition: transform 0.48s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uiverse-nav-option {
+    transition: color 0.2s ease;
+  }
+  .uiverse-nav-background {
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
 /* Clean custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

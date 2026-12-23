@@ -49,7 +49,7 @@ export interface ArchitectureStep {
 export interface ProjectItem {
   id: string;
   slug: string;
-  emblemKey: "sensor" | "knowledge" | "vision" | "invoice";
+  emblemKey: "sensor" | "knowledge" | "vision" | "exam";
   categories: ProjectCategory[];
   title: LocalizedText;
   shortDescription: LocalizedText;

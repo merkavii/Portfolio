@@ -7,11 +7,11 @@ import {
   BookOpen,
   Boxes,
   Braces,
+  ClipboardCheck,
   Code2,
   Cpu,
   Database,
   Eye,
-  FileScan,
   Flame,
   GitBranch,
   Globe,
@@ -411,7 +411,7 @@ export function ProjectEmblem({
   emblemKey,
   size = "md",
 }: {
-  emblemKey: "sensor" | "knowledge" | "vision" | "invoice";
+  emblemKey: "sensor" | "knowledge" | "vision" | "exam";
   size?: "md" | "lg";
 }) {
   const boxClass =
@@ -424,7 +424,7 @@ export function ProjectEmblem({
     sensor: "bg-[#192822] border-[#1bd96a]/30 text-[#1bd96a]",
     knowledge: "bg-[#1b2430] border-[#38bdf8]/30 text-[#38bdf8]",
     vision: "bg-[#1e262c] border-[#1bd96a]/30 text-[#1bd96a]",
-    invoice: "bg-[#2b2419] border-[#f5a623]/30 text-[#f5a623]",
+    exam: "bg-[#1c262b] border-[#38bdf8]/30 text-[#38bdf8]",
   };
 
   return (
@@ -434,7 +434,7 @@ export function ProjectEmblem({
       {emblemKey === "sensor" && <Activity className={iconClass} aria-hidden="true" />}
       {emblemKey === "knowledge" && <BookOpen className={iconClass} aria-hidden="true" />}
       {emblemKey === "vision" && <ScanSearch className={iconClass} aria-hidden="true" />}
-      {emblemKey === "invoice" && <FileScan className={iconClass} aria-hidden="true" />}
+      {emblemKey === "exam" && <ClipboardCheck className={iconClass} aria-hidden="true" />}
     </div>
   );
 }
